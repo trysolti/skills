@@ -35,9 +35,6 @@ npm install -g @solti/cli           # npm (Node.js >= 20)
 pip install solti-cli               # PyPI (Python wrapper for the same CLI)
 ```
 
-`brew` and `npm` always ship the latest release; the PyPI wrapper may lag —
-prefer `brew`/`npm` for the newest CLI.
-
 ### Step 1: Authentication
 - Run `solti account show`.
   - If it succeeds, the user is logged in — proceed.
