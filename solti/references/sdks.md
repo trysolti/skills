@@ -20,7 +20,7 @@ All SDKs authenticate with `SOLTI_API_KEY` and target a specific `SOLTI_PROJECT_
 from solti import SoltiClient
 
 client = SoltiClient(
-    api_key="solti_key_...",
+    api_key="sk_live_...",
     project_id="proj-..."
 )
 
@@ -28,7 +28,7 @@ job = client.jobs.create(
     image="python:3.13-slim",
     command=["python", "-c", "print('Hello from SDK')"],
 )
-client.jobs.wait_until_complete(job.id)
+job.wait_until_complete()
 ```
 
 ### TypeScript
@@ -56,7 +56,7 @@ import (
 	"context"
 	"os"
 
-	"github.com/trysolti/solti-sdk-go/solti"
+	"github.com/trysolti/solti-sdk-go"
 )
 
 func main() {
@@ -69,7 +69,7 @@ func main() {
 		panic(err)
 	}
 
-	job, err := client.Jobs.Create(ctx, solti.JobCreateRequest{
+	job, err := client.Jobs.Create(ctx, &solti.JobCreateInput{
 		Image:   "golang:1.24-alpine",
 		Command: []string{"go", "version"},
 	})

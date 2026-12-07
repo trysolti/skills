@@ -55,10 +55,10 @@ On Solti-managed serverless pools, free-tier accounts are capped at instance cla
 
 ## Serverless versus BYOC Billing Shape
 
-Solti meters workload usage in platform credits. Billing rules differ by project routing mode:
+Solti meters workload usage in platform credits at the Rev 3 rates (Change 124, decision P-1). Billing rules differ by project routing mode:
 
-- **Serverless mode**: Billed per run-minute. Each running minute costs the instance class weight multiplied by 0.5 credits. Queued time is never billed.
-- **BYOC mode**: Billed once per queued job upon completion. The charge equals the instance class weight multiplied by 1.0 credit, regardless of execution duration.
+- **Serverless mode**: Billed per run-minute at a fixed per-class rate — XS **0.015**, S **0.02**, M **0.035**, L **0.055** credits/minute. Queued time is never billed.
+- **BYOC mode**: Billed once per queued job upon completion — a flat **0.25 credit** per job, class-independent, regardless of execution duration.
 
 ### Zero-Credit Gating
 

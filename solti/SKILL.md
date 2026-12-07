@@ -50,8 +50,8 @@ Submit spec or command: `solti job run -f job.yaml` or `solti job run --image al
 - Inspect hardware metrics: `solti job metrics <name>`
 
 ### Cron Jobs and Workflows
-- Schedule a recurring job: `solti cronjob create --name hourly --cron "0 * * * *" --image alpine:latest -- date`
-- Submit a multi-step DAG pipeline: `solti workflow submit -f workflow.yaml`
+- Schedule a recurring job: `solti cronjob create --name hourly --schedule "0 * * * *" --image alpine:latest -- date`
+- Submit a multi-step DAG pipeline: `solti workflow submit workflow.yaml`
 - Inspect workflow runs: `solti workflow get <name>` or `solti cronjob workflows <name>`
 
 ### First-Party Storage and Registry

@@ -10,11 +10,11 @@ A cronjob triggers scheduled execution on a recurring cadence. Each cronjob spaw
 
 ```bash
 # Create a cronjob running an inline image on a schedule
-solti cronjob create --name hourly-cleanup --cron "0 * * * *" \
+solti cronjob create --name hourly-cleanup --schedule "0 * * * *" \
   --image alpine:latest -- sh -c "echo running cleanup"
 
-# Create a cronjob from a declarative job or workflow file
-solti cronjob create --name nightly-etl --cron "0 2 * * *" -f etl-workflow.yaml
+# Create a cronjob from a declarative JOB file (--file takes a job template)
+solti cronjob create --name nightly-cleanup --schedule "0 2 * * *" --file cleanup-job.yaml
 
 # List configured cronjobs
 solti cronjob list
@@ -26,11 +26,16 @@ solti cronjob show nightly-etl
 solti cronjob workflows nightly-etl
 
 # Update cron schedule without recreating the cronjob
-solti cronjob update nightly-etl --cron "0 3 * * *"
+solti cronjob update nightly-cleanup --schedule "0 3 * * *"
 
 # Delete a cronjob
-solti cronjob delete nightly-etl
+solti cronjob delete nightly-cleanup
 ```
+
+> **Workflow cronjobs**: the CLI's `cronjob create --file` takes a single-job
+> template. To schedule a multi-step workflow on a cron, create the cronjob with
+> `workflow_definition` through the REST API or the dashboard's Cron Workflows
+> page; the CLI's `cronjob workflows <name>` command then lists its runs.
 
 ## Native DAG Workflows
 
@@ -94,7 +99,7 @@ Because each node executes on a separate virtual machine, steps exchange artifac
 
 ```bash
 # Submit a workflow file
-solti workflow submit -f workflow.yaml
+solti workflow submit workflow.yaml
 
 # Inspect workflow status, graph nodes, and per-node costs
 solti workflow get data-pipeline
