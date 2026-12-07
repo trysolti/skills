@@ -28,6 +28,24 @@ solti resources storage token rotate dataset-storage
 solti resources storage delete dataset-storage
 ```
 
+### Browsing Storage Contents
+
+List what is inside a first-party storage without revealing credentials. Folder prefixes come back first, then object keys with sizes and last-modified timestamps. Truncated pages print a cursor you can pass back with `--cursor` to continue.
+
+```bash
+# List the storage root
+solti resources storage ls dataset-storage
+
+# List one subfolder
+solti resources storage ls dataset-storage --prefix raw/
+
+# Continue a truncated listing with the returned cursor
+solti resources storage ls dataset-storage --cursor <token>
+
+# Machine-readable output
+solti resources storage ls dataset-storage --json
+```
+
 ### Volume Mounting in Workloads
 
 Mount first-party storages into workloads using the storage name as the bucket identifier.
@@ -84,6 +102,21 @@ solti resources registry token rotate app-registry
 
 # Delete a registry
 solti resources registry delete app-registry
+```
+
+### Browsing Registry Contents
+
+List the repositories pushed to your project namespace and the tags of one repository. Repository names are namespace-relative, and multi-segment names like `team/app` work as-is.
+
+```bash
+# List repositories in the project namespace
+solti resources registry repositories app-registry
+
+# List the tags of one repository
+solti resources registry tags app-registry --repository local-image
+
+# Machine-readable output
+solti resources registry repositories app-registry --json
 ```
 
 ### Authenticating Docker and Pushing Images
